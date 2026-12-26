@@ -88,4 +88,23 @@
     <path d="M5 12h14"/>
     <path d="m12 5 7 7-7 7"/>
   </symbol>
+  <symbol id="alarm" viewBox="0 0 24 24">
+    <circle cx="12" cy="13" r="8"/>
+    <path d="M12 9v4l2 2"/>
+    <path d="M5 3 2 6"/>
+    <path d="m22 6-3-3"/>
+    <path d="M6.38 18.7 4 21"/>
+    <path d="M17.64 18.67 20 21"/>
+  </symbol>
+  <symbol id="music" viewBox="0 0 24 24">
+    <path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/>
+    <circle cx="18" cy="16" r="3"/>
+    <circle cx="6" cy="19" r="3"/>
+  </symbol>
+  <symbol id="calendar" viewBox="0 0 24 24">
+    <path d="M8 2v3"/>
+    <path d="M16 2v3"/>
+    <rect x="3" y="3" width="18" height="18" rx="2"/>
+    <path d="M3 9h18"/>
+  </symbol>
 </svg>
