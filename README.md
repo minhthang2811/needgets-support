@@ -11,6 +11,7 @@ maker that runs in the browser, help, and the privacy policy. The app's own code
 | Home | [`/`](https://minhthang2811.github.io/needgets-support/) | [`/vi/`](https://minhthang2811.github.io/needgets-support/vi/) | App Store Connect Marketing and Support URLs |
 | Wallpaper maker | [`/wallpaper/`](https://minhthang2811.github.io/needgets-support/wallpaper/) | [`/vi/hinh-nen/`](https://minhthang2811.github.io/needgets-support/vi/hinh-nen/) | The page to share |
 | Support | [`/support/`](https://minhthang2811.github.io/needgets-support/support/) | [`/vi/ho-tro/`](https://minhthang2811.github.io/needgets-support/vi/ho-tro/) | The home page |
+| Guide: the lunar calendar on the Lock Screen | none | [`/vi/cai-lich-am-iphone/`](https://minhthang2811.github.io/needgets-support/vi/cai-lich-am-iphone/) | The Vietnamese home page and wallpaper maker |
 | Privacy policy | [`/privacy/`](https://minhthang2811.github.io/needgets-support/privacy/) | [`/privacy/#vi`](https://minhthang2811.github.io/needgets-support/privacy/#vi) | App Store Connect Privacy Policy URL; the app's Settings, paywall and onboarding |
 
 Every page but the policy has one address per language, so a search engine can show each one. The old
@@ -36,7 +37,7 @@ The maker's address can choose for people, which is useful in a post:
 | `style.css` | The one stylesheet, in the app's own colors: lavender paper, one ember accent, SF Pro Rounded headings |
 | `js/wallpaper.js` | Draws the wallpapers and works out the Vietnamese lunar calendar |
 | `js/hero.js`, `js/maker.js` | The home page's live Lock Screen, and the wallpaper maker |
-| `js/page.js` | App Store links, old addresses, the language hint, days until Tết |
+| `js/page.js` | Old addresses, the language hint, days until Tết |
 | `site.js` | The privacy page's language switch and table of contents |
 | `icons.svg` | The icons, as one sprite (adapted from Lucide, ISC License) |
 | `images/en`, `images/vi` | Real screens from the app, 560 px wide |
@@ -52,15 +53,11 @@ privacy policy promises. A photo someone picks in the wallpaper maker never leav
 
 ## Counting downloads
 
-Every App Store link carries a campaign name (`ct=web-vi-home-top`, `ct=web-en-maker-saved`…). Apple counts
-them only when the link also carries the account's provider token:
+Every App Store link and QR code carries a campaign name (`ct=web-vi-home-top`, `ct=web-en-maker-saved`…) and this
+account's provider token (`pt=129415795`, from App Store Connect › Analytics › Acquisition › Campaigns › ＋). Apple counts
+a link only when it has both, so give new links the same `pt` and a `ct` of their own.
 
-1. In App Store Connect, open Analytics › Acquisition › Campaigns and make a campaign link.
-2. Copy the number after `pt=` in it.
-3. Paste it into `PROVIDER_TOKEN` at the top of `js/page.js`.
-
-A campaign shows up once at least five people have used it. The QR codes don't pass through `js/page.js`,
-so they need new pictures to be counted.
+A campaign shows up under Campaigns once at least five people have installed the app through it.
 
 ## When the app changes
 
@@ -68,6 +65,8 @@ so they need new pictures to be counted.
   They describe **1.10.1** (60 dashboards, more than 20 free). 1.11.0 has 76, with 31 free.
 - **Every dashboard shown** says whether it's Free or Pro. Keep that right.
 - **The App Store rating** on both home pages was 4.5 from 167 ratings in Vietnam on December 30, 2026.
+- **New iOS version:** check the steps in the lunar calendar guide and its "Áp dụng cho" line. Its table of
+  holidays is for 2027.
 - **New iPhone sizes** go in the size list of both wallpaper pages.
 
 ## Previewing and publishing

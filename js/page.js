@@ -2,10 +2,6 @@
 (function () {
   "use strict";
 
-  // App Store Connect › Analytics › Acquisition › Campaigns › ＋ shows this developer account's provider token (`pt=`).
-  // Apple counts downloads for the `ct=` names in the links only when a link carries it, so paste it here once.
-  var PROVIDER_TOKEN = "";
-
   // App Store Connect and older posts link to "/#vi", "/#vi-contact" and "/#en-help"; those halves are pages now.
   function forward() {
     var old = location.hash.slice(1), to = null;
@@ -18,12 +14,6 @@
   if (document.documentElement.hasAttribute("data-old-anchors")) {
     forward();
     window.addEventListener("hashchange", forward);
-  }
-
-  if (PROVIDER_TOKEN) {
-    document.querySelectorAll('a[href^="https://apps.apple.com/"]').forEach(function (link) {
-      link.href += "&pt=" + encodeURIComponent(PROVIDER_TOKEN);
-    });
   }
 
   // Offer the other language to someone whose browser asks for it. Google asks sites not to redirect by language.
