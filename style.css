@@ -12,15 +12,16 @@
   --text: #141318;
   --muted: #5d5873;
   --rule: #e2def5;
-  --link: #c43d16;
+  --link: #bd3a14;
   --gold: #ff5b2e;
   --gold-soft: rgba(255, 91, 46, 0.12);
-  --gold-ink: #c43d16;
+  --gold-ink: #bd3a14;
   --on-gold: #ffffff;
   --header: rgba(246, 244, 255, 0.82);
   --shadow: 0 1px 2px rgba(52, 36, 110, 0.05), 0 10px 30px rgba(52, 36, 110, 0.08);
   --shadow-phone: 0 2px 6px rgba(52, 36, 110, 0.08), 0 24px 48px rgba(52, 36, 110, 0.18);
-  --serif: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --figures: ui-serif, "New York", Charter, "Noto Serif", "Times New Roman", serif;
   --sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --radius: 28px;
   --radius-sm: 18px;
@@ -40,6 +41,7 @@
     --link: #ff7a52;
     --gold-soft: rgba(255, 107, 64, 0.16);
     --gold-ink: #ff7a52;
+    --on-gold: #1a0d08;
     --header: rgba(21, 19, 29, 0.8);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.3);
     --shadow-phone: 0 2px 6px rgba(0, 0, 0, 0.4), 0 28px 56px rgba(0, 0, 0, 0.5);
@@ -74,6 +76,8 @@ body {
 
 img { max-width: 100%; height: auto; }
 
+[hidden] { display: none !important; }
+
 a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 
@@ -88,7 +92,7 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 h1, h2 {
-  font-family: var(--serif);
+  font-family: var(--round);
   font-weight: 750;
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -179,9 +183,11 @@ strong { font-weight: 600; }
   gap: 10px;
   color: var(--text);
   text-decoration: none;
-  font: 600 1.1875rem/1 var(--serif);
+  font: 600 1.1875rem/1 var(--round);
+  white-space: nowrap;
 }
 .brand img {
+  flex: none;
   width: 32px;
   height: 32px;
   border-radius: 22.5%;
@@ -206,6 +212,20 @@ strong { font-weight: 600; }
 @media (min-width: 640px) {
   .site-nav { display: flex; }
 }
+
+.header-end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.to-lang { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--muted); font-size: 0.9375rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.to-lang:hover { color: var(--text); }
+.to-lang abbr { display: none; text-decoration: none; }
+/* A phone's header has room for the name, a short language link and the button. */
+@media (max-width: 479px) {
+  .to-lang { justify-content: center; min-width: 44px; }
+  .to-lang span { display: none; }
+  .to-lang abbr { display: inline; }
+}
+/* On the narrowest ones (Display Zoom) the icon stands for the name, which VoiceOver still reads. */
+@media (max-width: 359px) { .site-header .brand { gap: 0; font-size: 0; } }
+.btn-small { min-height: 40px; padding: 8px 16px; font-size: 0.9375rem; white-space: nowrap; }
 
 /* The language switch: a segmented control, as in the app's settings. */
 .lang {
@@ -265,89 +285,225 @@ html:not(.js) [data-lang="vi"].chrome { display: none; }
   line-height: 1.2;
   text-decoration: none;
   overflow-wrap: anywhere;
-  transition: filter 0.15s, background-color 0.15s, border-color 0.15s;
+  /* Only the hover brightness moves: Safari would fade colors in from a plain blue link on every page load. */
+  transition: filter 0.15s;
 }
 .btn:hover { text-decoration: none; }
-.btn-primary { background: var(--gold); color: var(--on-gold); }
+/* Ember deep enough for white words (5.6:1); the bright ember stays for marks and rings. */
+.btn-primary { background: #bd3a14; color: #ffffff; }
 .btn-primary:hover { filter: brightness(1.05); }
 .btn-ghost { border-color: var(--rule); color: var(--text); background: var(--surface); }
 .btn-ghost:hover { border-color: var(--muted); }
+/* An address reads as one line, even on a small phone. */
+.btn-mail { padding-inline: 16px; font-size: clamp(0.8125rem, 3.7vw, 1rem); white-space: nowrap; }
 
-/* Support page: the hero and the app's screens. */
+/* The App Store badge is Apple's own artwork, with the clear space Apple asks for (a quarter of its height). */
+.badge { display: inline-block; padding: 14px 14px 14px 0; line-height: 0; }
+.badge img { width: 168px; height: auto; }
 
-.hero {
-  padding: clamp(40px, 8vw, 88px) 0 0;
-}
-.hero h1 { margin-bottom: 20px; }
-
-/* The strip scrolls sideways on a phone; its padding leaves room for the
-   phones' shadows, which a scrolling box would otherwise cut off. */
-.screens {
-  display: flex;
-  gap: 20px;
-  margin: 16px calc(-1 * var(--gutter)) 0;
-  padding: 40px var(--gutter) 56px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.screens::-webkit-scrollbar { display: none; }
-.screens figure {
-  flex: 0 0 min(62vw, 260px);
-  margin: 0;
-  scroll-snap-align: center;
-}
-.phone {
+/* A picture of a Lock or Home Screen: its own corners, no drawn phone around it. */
+.shot, .live {
   display: block;
   width: 100%;
-  aspect-ratio: 660 / 1434;
-  border-radius: 13% / 6%;
-  border: 1px solid var(--rule);
+  aspect-ratio: 560 / 1217;
+  border-radius: 15.4% / 7.1%;
+  background: #15131d;
   box-shadow: var(--shadow-phone);
-  background: #0d1224;
 }
-.screens figcaption {
-  margin-top: 16px;
+.shot { object-fit: cover; }
+
+/* The live screen: a wallpaper drawn on a canvas, with iOS' own clock and buttons set over it. */
+.live {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  color: #fff;
+}
+.live canvas { display: block; width: 100%; height: 100%; }
+.live[data-light="true"] { color: #221d18; }
+.lock-date, .lock-time {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+.lock-date { top: 9.8%; font-size: 4.7cqw; font-weight: 600; line-height: 1.3; }
+.lock-time { top: 12%; font: 600 29cqw/1 var(--round); letter-spacing: -0.02em; }
+.lock-key {
+  position: absolute;
+  bottom: 4.7%;
+  display: grid;
+  place-items: center;
+  width: 11.8cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+.live[data-light="true"] .lock-key { background: rgba(0, 0, 0, 0.14); }
+.lock-key .icon { width: 5cqw; height: 5cqw; vertical-align: 0; }
+.lock-key:first-of-type { left: 10.5%; }
+.lock-key:last-of-type { right: 10.5%; }
+
+/* Hero: what it does on one side, a Lock Screen you can move through the days on the other. */
+.hero {
+  display: grid;
+  gap: 40px;
+  padding-top: clamp(32px, 6vw, 72px);
+}
+.hero h1 { font-size: clamp(2.625rem, 10.5vw, 4.75rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.025em; }
+.hero .lede { margin: 20px 0 14px; }
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
   color: var(--muted);
   font-size: 0.9375rem;
-  text-align: center;
 }
-.screens figcaption strong { display: block; color: var(--text); }
+.facts li { margin: 0; }
+.facts strong { color: var(--text); }
+.stars { color: var(--link); letter-spacing: 0.06em; }
+
+.stage { position: relative; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); overflow: hidden; }
+.trio { position: relative; width: min(68vw, 290px); margin: 0 auto; }
+.trio .live { z-index: 1; }
+.trio .shot { position: absolute; top: 9%; width: 82%; }
+.trio .shot:first-child { right: 62%; }
+.trio .shot:last-child { left: 62%; }
+.stage-controls { position: relative; z-index: 2; width: min(100%, 380px); margin: 24px auto 0; padding-bottom: 32px; text-align: center; }
 
 @media (min-width: 960px) {
-  .screens {
-    justify-content: center;
-    gap: 28px;
-    margin: 64px 0 0;
-    padding: 8px 0 80px;
-    overflow: visible;
-  }
-  .screens figure { flex: 0 1 240px; }
-  .screens figure:nth-child(even) { transform: translateY(40px); }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); gap: 48px; align-items: center; }
+  .stage { margin: 0; padding: 0; overflow: visible; }
+  /* As tall as the window allows, so the slider under it is in view too. */
+  .trio { width: clamp(220px, calc((100vh - 330px) * 0.46), 300px); }
+  .stage-controls { padding-bottom: 0; }
 }
 
-.section {
-  padding: clamp(48px, 8vw, 88px) 0 0;
-}
-.section-head { max-width: 40rem; margin-bottom: 32px; }
-.section-head p { color: var(--muted); margin-top: 12px; }
-
-.features {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: 1fr;
-}
-@media (min-width: 640px) { .features { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .features { grid-template-columns: repeat(3, 1fr); } }
-
-.feature {
-  padding: 24px;
-  border-radius: var(--radius);
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.stage-controls .chips { justify-content: center; }
+.chips label { position: relative; }
+.chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chips span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
   border: 1px solid var(--rule);
+  border-radius: 999px;
   background: var(--surface);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
-.feature h3 { margin: 16px 0 6px; }
-.feature p { color: var(--muted); font-size: 0.9688rem; }
+.chips input:hover + span { border-color: var(--muted); }
+.chips input:checked + span { background: var(--text); border-color: var(--text); color: var(--bg); }
+.chips input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.scrub { display: block; margin-top: 18px; }
+.scrub-label { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9375rem; }
+.scrub-label span { color: var(--muted); }
+.scrub-label output { font-weight: 600; }
+input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--gold-ink); cursor: grab; }
+
+/* The dashboards: a strip to swipe on a phone, two rows on a wide screen. */
+.wall {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(56vw, 220px);
+  gap: 20px;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 4px var(--gutter) 44px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 var(--gutter);
+}
+.wall figure { margin: 0; scroll-snap-align: start; }
+.wall figcaption { margin-top: 18px; color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
+.wall h3 { color: var(--text); }
+.tag {
+  display: inline-block;
+  margin: 6px 0 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.tag-pro { background: var(--gold-ink); color: var(--on-gold); }
+@media (min-width: 960px) {
+  .wall { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 44px 28px; margin: 0; padding: 4px 0 0; overflow: visible; }
+  .wall.wall-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* The free wallpaper maker: a sheet of red lacquer (or midnight), and the days left in gold. */
+.sheet {
+  display: grid;
+  gap: 8px 48px;
+  align-items: center;
+  padding: clamp(28px, 6vw, 64px);
+  border-radius: var(--radius);
+  background: radial-gradient(90% 120% at 8% 110%, #a82a25, transparent 70%), linear-gradient(160deg, #4a0c10 30%, #7c161b);
+  color: #fff3dc;
+}
+.sheet-night { background: radial-gradient(90% 120% at 8% 110%, #3a2c6e, transparent 70%), linear-gradient(160deg, #0b1022 30%, #1c2a5c); color: #f4f6ff; }
+.sheet p { color: inherit; max-width: 34rem; margin-top: 14px; }
+.sheet .days { margin: 0; font: 700 clamp(7rem, 26vw, 13rem)/0.95 var(--figures); color: #f4c55a; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+.sheet-night .days { color: #8db2ff; }
+.sheet .btn { margin-top: 24px; background: #f4c55a; color: #3a090c; }
+.sheet-night .btn { background: #f4f6ff; color: #0b1022; }
+@media (min-width: 760px) { .sheet { grid-template-columns: minmax(0, 1fr) auto; } }
+
+/* Setting it up, beside the film that shows it. */
+.split { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 860px) { .split { grid-template-columns: minmax(0, 1fr) 300px; gap: 72px; } .split-flip { grid-template-columns: 300px minmax(0, 1fr); } }
+.steps { counter-reset: step; margin: 0; padding: 0; list-style: none; }
+.steps li { position: relative; margin: 0; padding: 0 0 26px 56px; counter-increment: step; }
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+  font-weight: 700;
+}
+.steps h3 { padding-top: 5px; }
+.steps p { margin-top: 4px; color: var(--muted); }
+.film { width: min(100%, 300px); margin: 0 auto; }
+/* A clip, not just a radius: Safari draws the player's own shade outside rounded corners. */
+.film video { display: block; width: 100%; aspect-ratio: 720 / 1616; border-radius: 32px; clip-path: inset(0 round 32px); background: #15131d; }
+.film p { margin-top: 12px; color: var(--muted); font-size: 0.9375rem; text-align: center; }
+.split .shot { width: min(100%, 300px); margin: 0 auto; }
+
+.points { display: grid; gap: 22px; margin: 28px 0 0; }
+.points dt { font-weight: 600; }
+.points dd { margin: 2px 0 0; color: var(--muted); }
+
+.section { padding: clamp(64px, 11vw, 128px) 0 0; }
+.section-head { max-width: 44rem; margin-bottom: 32px; }
+.section-head p, .split h2 + p { color: var(--muted); margin-top: 12px; }
+h2.big { font-size: clamp(1.875rem, 5.6vw, 2.75rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+
+/* What's free and what's Pro, said plainly. */
+.plans { display: grid; gap: 16px; }
+@media (min-width: 760px) { .plans { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.plan { padding: clamp(24px, 4vw, 36px); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
+.plan h3 { font: 700 1.375rem/1.2 var(--round); }
+.plan ul { margin: 16px 0 0; padding: 0; list-style: none; }
+.plan li { position: relative; margin: 0; padding: 7px 0 7px 32px; }
+.plan li .icon { position: absolute; left: 0; top: 10px; color: var(--gold-ink); }
+.plan > p { margin-top: 16px; color: var(--muted); font-size: 0.9375rem; }
 
 .badge-icon {
   display: inline-grid;
@@ -360,24 +516,15 @@ html:not(.js) [data-lang="vi"].chrome { display: none; }
 }
 .badge-icon .icon { width: 22px; height: 22px; }
 
-/* Help */
+/* Questions */
 
-.help {
-  display: grid;
-  gap: 40px;
-}
+.help { display: grid; gap: 40px; }
 @media (min-width: 960px) {
   .help { grid-template-columns: 16rem minmax(0, 1fr); gap: 24px 64px; }
   .help-group { display: contents; }
-  .help-group > h3 { padding-top: 16px; }
+  .help-group > h2 { padding-top: 16px; }
 }
-.help-group > h3 {
-  color: var(--muted);
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
+.help-group > h2 { margin-bottom: 8px; font-size: 1.25rem; }
 
 .faq { border-top: 1px solid var(--rule); }
 .faq details { border-bottom: 1px solid var(--rule); }
@@ -405,7 +552,7 @@ html:not(.js) [data-lang="vi"].chrome { display: none; }
 }
 .faq details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
 .faq summary:hover { color: var(--link); }
-.faq .answer { padding: 0 0 20px; color: var(--muted); }
+.faq .answer { padding: 0 0 20px; color: var(--muted); max-width: 44rem; }
 .faq .answer strong { color: var(--text); font-weight: 600; }
 
 /* Cards */
@@ -417,35 +564,108 @@ html:not(.js) [data-lang="vi"].chrome { display: none; }
   background: var(--surface);
   box-shadow: var(--shadow);
 }
-
-.contact {
-  display: grid;
-  gap: 24px;
-  align-items: center;
-}
+.contact { display: grid; gap: 24px; align-items: center; }
 .contact h2 { margin-bottom: 8px; }
 .contact p { color: var(--muted); }
-@media (min-width: 760px) {
-  .contact { grid-template-columns: minmax(0, 1fr) auto; gap: 40px; }
+@media (min-width: 760px) { .contact { grid-template-columns: minmax(0, 1fr) auto; gap: 40px; } }
+
+/* The last word, with a code for people reading on a computer. */
+.finish { display: grid; gap: 32px; align-items: center; justify-items: start; }
+.finish p { max-width: 34rem; margin: 14px 0 24px; color: var(--muted); }
+.qr { display: none; }
+@media (min-width: 860px) and (hover: hover) {
+  .finish { grid-template-columns: minmax(0, 1fr) auto; }
+  .qr { display: block; width: 200px; margin: 0; text-align: center; color: var(--muted); font-size: 0.9375rem; }
+  .qr img { display: block; width: 100%; margin-bottom: 12px; padding: 18px; border-radius: 24px; background: #fff; border: 1px solid var(--rule); }
 }
 
-.privacy-teaser {
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
-}
-.privacy-teaser h2 { font-size: 1.375rem; margin-bottom: 8px; }
-.privacy-teaser p { color: var(--muted); }
-
-.more {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  text-decoration: none;
-}
+.more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; text-decoration: none; }
 .more:hover { text-decoration: underline; }
 .more .icon { width: 1em; height: 1em; vertical-align: 0; }
+
+/* Offers the page in the reader's own language; it never sends them there by itself. */
+.lang-hint { display: block; padding: 12px var(--gutter); background: var(--text); color: var(--bg); font-weight: 600; text-align: center; text-decoration: none; }
+
+/* The wallpaper maker ------------------------------------------------------------------------------------------- */
+
+.maker-head { padding-top: clamp(28px, 5vw, 56px); max-width: 46rem; }
+.maker-head h1 { font-size: clamp(2rem, 7vw, 3.25rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; }
+.maker-head .lede { margin-top: 14px; }
+.maker { display: grid; gap: 12px; margin-top: 16px; }
+/* On a phone the picture stays in view, under the header, while the choices scroll beneath it. */
+.maker-preview {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 4;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 14px var(--gutter);
+  /* The fade lets the options slide out under it instead of being cut by an edge. */
+  background: linear-gradient(var(--bg) calc(100% - 14px), transparent);
+}
+.maker-preview .live { width: clamp(130px, calc(42vh * 0.46), 220px); margin: 0 auto; box-shadow: none; }
+@media (min-width: 860px) {
+  .maker { grid-template-columns: 320px minmax(0, 1fr); gap: 72px; align-items: start; margin-top: 44px; }
+  .maker-preview { top: calc(var(--header-height) + 24px); margin: 0; padding: 0; background: none; }
+  .maker-preview .live { width: min(320px, calc((100vh - var(--header-height) - 56px) * 0.46)); box-shadow: var(--shadow-phone); }
+}
+.field { margin: 0 0 26px; padding: 0; border: 0; min-width: 0; }
+.field legend, .field > .name { display: block; margin-bottom: 10px; padding: 0; font-weight: 600; }
+.field small { display: block; margin-top: 8px; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+.row { display: grid; gap: 12px; margin-top: 12px; }
+@media (min-width: 560px) { .row { grid-template-columns: minmax(0, 1fr) 11rem; } }
+.row label { display: grid; gap: 6px; font-size: 0.9375rem; }
+input[type="text"], input[type="date"], select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+input[type="date"] { -webkit-appearance: none; appearance: none; text-align: left; }
+
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatches label { position: relative; width: 48px; height: 48px; }
+.swatches input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.swatches span { display: block; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.16); }
+.swatches input:checked + span { outline: 3px solid var(--gold-ink); outline-offset: 3px; }
+.swatches input:focus-visible + span { outline: 3px solid var(--text); outline-offset: 3px; }
+.photo-pick { position: relative; display: inline-flex; margin-top: 14px; }
+.photo-pick input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.photo-pick input:focus-visible + .btn { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.save-bar { display: flex; flex-wrap: wrap; gap: 12px; }
+button.btn { font: inherit; font-weight: 600; cursor: pointer; }
+@media (max-width: 859px) {
+  .save-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+    background: var(--header);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    backdrop-filter: saturate(180%) blur(16px);
+  }
+  .save-bar { flex-wrap: nowrap; }
+  .save-bar .btn-primary { flex: 1; justify-content: center; white-space: nowrap; }
+  /* Its icon says it; the words stay for VoiceOver. */
+  .save-bar .btn-ghost { flex: none; padding: 12px 16px; }
+  .save-bar .btn-ghost [data-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+.next { margin-top: 28px; }
+.next h2 { margin-bottom: 8px; }
+.next p { color: var(--muted); max-width: 38rem; }
+
+.saver { width: min(92vw, 420px); padding: 20px; border: 0; border-radius: 28px; background: var(--surface); color: var(--text); text-align: center; }
+.saver::backdrop { background: rgba(10, 8, 18, 0.7); }
+.saver img { display: block; width: auto; max-width: 100%; max-height: 62vh; margin: 14px auto; border-radius: 22px; -webkit-touch-callout: default; }
+
+.prose-plain { max-width: 44rem; }
+.prose-plain h2 { margin: 48px 0 14px; }
+.prose-plain h2:first-child { margin-top: 0; }
 
 /* Privacy policy: a reading column beside its table of contents. */
 
@@ -678,20 +898,20 @@ html:not(.js) [data-lang="vi"].chrome { display: none; }
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 0 24px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .footer-links li { margin: 0; }
-.footer-links a { color: var(--text); text-decoration: none; }
+.footer-links a { display: inline-block; padding: 10px 0; color: var(--text); text-decoration: none; }
 .footer-links a:hover { color: var(--link); text-decoration: underline; }
 .copyright { grid-column: 1 / -1; margin: 0; font-size: 0.875rem; }
 
 /* Printing the policy gives the words, not the website around them. */
 @media print {
   :root { --bg: #fff; --surface: #fff; --surface-2: #f3f3f3; --text: #000; --muted: #333; --rule: #ccc; --link: #000; }
-  .site-header, .toc, .skip, .site-nav, .lang, .actions, .screens { display: none !important; }
+  .site-header, .toc, .skip, .site-nav, .lang, .actions { display: none !important; }
   .policy { display: block; }
   .glance, .card { box-shadow: none; }
   .site-footer { margin-top: 32px; }
